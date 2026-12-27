@@ -183,7 +183,7 @@ export const works = [
 export const numbers = [
   {
     value: "55 / 695",
-    label: "of the Gold Coast's serious crashes in 2024 were in the 20 squares I'd ranked highest",
+    label: "of the Gold Coast's serious crashes in 2024 were in the 20 squares I'd ranked highest, 0.35% of its area",
     source: `${GITHUB}/gold-coast-transport-evidence/blob/HEAD/evidence/results.json`,
   },
   {

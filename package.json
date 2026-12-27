@@ -10,7 +10,8 @@
     "build:site": "vite build && node scripts/prerender.mjs && node --test scripts/check-html.mjs",
     "preview": "vite preview",
     "og": "node scripts/build-og.mjs",
-    "check:browser": "node --test scripts/check-browser.mjs"
+    "check:browser": "node --test scripts/check-browser.mjs",
+    "check:figures": "node --test scripts/check-figures.mjs"
   },
   "dependencies": {
     "lenis": "^1.1.17",

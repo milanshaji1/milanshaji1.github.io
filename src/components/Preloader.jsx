@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { claims } from "../content.js";
 
 /* The opening: four published figures scramble, resolve and lock with a
-   check, then the curtain lifts.
+   check, then the curtain lifts. `npm run check:figures` compares them with
+   the results in each repo.
 
    Driven by timers, not requestAnimationFrame: rAF starves in hidden or
    occluded tabs, and the gate must always open. */

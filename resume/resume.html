@@ -63,7 +63,7 @@
 </div>
 
 <h2>Profile</h2>
-<p>Final-year QUT Data Science and Business student graduating late 2026, available full-time from February 2027. Independent projects cover electricity-market analysis and a study of Gold Coast crash data. Brings three years of customer service experience and an interest in applying data science to Gold Coast infrastructure and community services.</p>
+<p>Data Science and Business student at QUT, finishing both degrees in 2026 and available full-time from February 2027. Uses Python, SQL and Power BI to answer practical questions, most recently where the Gold Coast should start investigating road safety. Brings three years in high-volume retail, beating sales targets and training six staff.</p>
 
 <h2>Education</h2>
 <div class="entry">
@@ -93,8 +93,9 @@
   </div>
   <div class="entry-sub"><a href="https://milanshaji.com/gold-coast-transport-evidence/">milanshaji.com/gold-coast-transport-evidence</a></div>
   <ul>
-    <li>Built a reproducible Python and SQL study of 8,142 Gold Coast casualty crashes (2020&ndash;2024): 500 m spatial grid, BigQuery spatial check, Power BI star schema with DAX measures and a public Leaflet map dashboard.</li>
-    <li>On held-out 2024 data, the top 20 squares (0.35% of the city) held 55 of 695 serious crashes, about 23&times; their area share; DBSCAN clustering added nothing (54). Splitting by road manager gave the council its own list, catching 40 of 384 council-road crashes versus 24.</li>
+    <li>Ranked 500 m squares by their serious crashes in 2021&ndash;2023 and checked the ranking on later years: the top 20, 0.35% of the city, held 55 of its 695 serious crashes in 2024 (about 23 times their share by area) and 40 of 661 in 2025.</li>
+    <li>Found that 14 of the 20 were mostly on state-controlled roads, so added a list for the roads the council manages. It caught 38 of 365 serious crashes on council roads in 2025, twice as many as the combined list.</li>
+    <li>Built it in Python and SQL from 8,142 casualty crashes, with a spatial check in BigQuery, a Power BI report on a star schema with DAX measures, and a public map dashboard.</li>
   </ul>
 </div>
 
@@ -105,9 +106,9 @@
   </div>
   <div class="entry-sub"><a href="https://github.com/milanshaji1/dispatch">github.com/milanshaji1/dispatch</a></div>
   <ul>
-    <li>Built a daily Python and SQL pipeline processing over one million five-minute electricity price and demand observations from AEMO into DuckDB, with 44 automated tests.</li>
-    <li>Evaluated a gradient-boosted model for $300+/MWh spike days across six held-out months (February&ndash;July 2026): 71% recall versus 58% for both baselines at the same 20% alert budget.</li>
-    <li>Built an LLM market-briefing workflow that checks numerical claims against SQL results before publication, with a recorded 30/30 result on a defined question set; automated delivery through GitHub Actions and a Streamlit dashboard.</li>
+    <li>Built a daily Python and SQL pipeline that loads over a million five-minute electricity price and demand records from AEMO into DuckDB, runs on GitHub Actions and has 157 automated tests.</li>
+    <li>Trained a gradient-boosted model (LightGBM) to flag price-spike days and tested it against two simple baselines: it caught 69% of spike days in a five-month backtest, against 58% for the better one, and 49% against 46% in the six months after that.</li>
+    <li>Had an LLM (Claude) write a daily market brief whose cited figures are re-run in SQL before it is published: 159 briefs from July to December 2026, and 30 of 30 test questions answered correctly in one evaluation run.</li>
   </ul>
 </div>
 
@@ -118,8 +119,9 @@
   </div>
   <div class="entry-sub"><a href="https://github.com/milanshaji1/paper-trail">github.com/milanshaji1/paper-trail</a></div>
   <ul>
-    <li>Built a Node.js stock-screening and backtesting application combining six data sources, with 60 automated tests including checks against future data influencing historical decisions.</li>
-    <li>Identified and corrected three backtesting bugs involving survivorship bias, hindsight universe selection and stale prices; reported that the corrected strategy underperformed buying and holding the index.</li>
+    <li>Built a Node.js application that rates about 1,550 US stocks every minute and replays its own trading rules over past prices, with automated tests that stop a backtest from using future data.</li>
+    <li>Found three sources of bias in the backtests (stale prices, stocks picked with hindsight, survivorship) and fixed the first two. Taking hindsight out of one strategy cut its return from 39.6% a year to 15.1%.</li>
+    <li>Reported that the stock ratings do not beat the index: their best setting was ahead of an S&amp;P 500 fund in 40 of 200 random groups of stocks.</li>
   </ul>
 </div>
 
@@ -152,7 +154,7 @@
     <span class="meta">Jun &ndash; Dec 2022</span>
   </div>
   <ul>
-    <li>Customer-facing sales role during the first semester of university, balancing work alongside a full study load.</li>
+    <li>Customer-facing sales role in fashion retail.</li>
   </ul>
 </div>
 
