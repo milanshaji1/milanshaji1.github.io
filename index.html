@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
+  <script>
+    /* Apply the saved theme and typeface before the first paint. */
+    try {
+      for (const name of ["theme", "font"]) {
+        const saved = localStorage.getItem("ms-" + name);
+        if (saved) document.documentElement.dataset[name] = saved;
+      }
+    } catch {}
+  </script>
   <title>Milan Shaji, Data &amp; AI Systems</title>
   <meta name="description" content="Final-year QUT Data Science + Business student building live ML and AI systems: an energy-market analyst publishing verified briefings unattended, and a real-time hand-tracked visual instrument. Available February 2027.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">

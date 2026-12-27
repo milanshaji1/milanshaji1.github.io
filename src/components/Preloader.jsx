@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { claims } from "../content.js";
 
-/* The site checks its own numbers before it shows them — the same gate
-   Dispatch runs before a brief is allowed to publish. Each figure
-   scrambles, resolves, and locks with a check.
+/* The opening: four published figures scramble, resolve and lock with a
+   check, then the curtain lifts.
 
    Driven by timers, not requestAnimationFrame: rAF starves in hidden or
    occluded tabs, and the gate must always open. */
@@ -13,7 +11,7 @@ const DIGITS = "0123456789";
 const scramble = (text) =>
   text.replace(/[0-9]/g, () => DIGITS[Math.floor(Math.random() * 10)]);
 
-export default function Preloader({ onDone }) {
+export default function Preloader({ lifting, onDone, onGone }) {
   const [step, setStep] = useState(0);
   const [noise, setNoise] = useState("");
 
@@ -54,9 +52,10 @@ export default function Preloader({ onDone }) {
   }, [onDone]);
 
   return (
-    <motion.div
+    <div
+      className={"preloader" + (lifting ? " lifting" : "")}
       style={styles.wrap}
-      exit={{ y: "-100vh", transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } }}
+      onAnimationEnd={(e) => e.target === e.currentTarget && onGone()}
       aria-hidden="true"
     >
       <div style={styles.panel}>
@@ -103,15 +102,10 @@ export default function Preloader({ onDone }) {
       </div>
 
       {/* curved trailing edge, flattens as the curtain lifts */}
-      <motion.svg
-        style={styles.curve}
-        viewBox="0 0 100 10"
-        preserveAspectRatio="none"
-        exit={{ scaleY: 0, transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } }}
-      >
+      <svg className="preloader-edge" style={styles.curve} viewBox="0 0 100 10" preserveAspectRatio="none">
         <path d="M0 0 L100 0 L100 1 Q50 12 0 1 Z" fill="#101112" />
-      </motion.svg>
-    </motion.div>
+      </svg>
+    </div>
   );
 }
 

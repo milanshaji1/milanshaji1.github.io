@@ -9,10 +9,10 @@
     "build": "node scripts/build-resume.mjs && node scripts/build-og.mjs && npm run build:site",
     "build:site": "vite build && node scripts/prerender.mjs && node --test scripts/check-html.mjs",
     "preview": "vite preview",
-    "og": "node scripts/build-og.mjs"
+    "og": "node scripts/build-og.mjs",
+    "check:browser": "node --test scripts/check-browser.mjs"
   },
   "dependencies": {
-    "framer-motion": "^11.11.17",
     "lenis": "^1.1.17",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

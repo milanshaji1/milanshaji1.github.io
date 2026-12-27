@@ -1,51 +1,38 @@
 import { info } from "../content.js";
-import { Reveal } from "./bits.jsx";
 
 export default function Info() {
   return (
     <section id="info" style={wrap}>
       <div className="shell info-grid">
         <div>
-          <Reveal>
-            <p className="mono" style={{ marginBottom: 30 }}>info</p>
-          </Reveal>
+          <h2 className="mono section-label">info</h2>
           {info.about.map((p, i) => (
-            <Reveal key={i} delay={i * 0.05}>
-              <p style={para}>{p}</p>
-            </Reveal>
+            <p key={i} style={para}>{p}</p>
           ))}
-          <Reveal delay={0.1}>
-            <ul style={habits}>
-              {info.habits.map((h) => (
-                <li key={h} className="mono" style={{ letterSpacing: "0.05em", lineHeight: 2.1 }}>
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <dl style={log}>
-              {info.log.map(([when, what]) => (
-                <div key={when + what} style={logRow}>
-                  <dt className="mono" style={{ whiteSpace: "nowrap" }}>{when}</dt>
-                  <dd style={{ fontSize: "0.9rem", color: "var(--dim)" }}>{what}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+          <ul style={habits}>
+            {info.habits.map((h) => (
+              <li key={h} className="mono" style={{ letterSpacing: "0.05em", lineHeight: 2.1 }}>
+                {h}
+              </li>
+            ))}
+          </ul>
+          <dl style={log}>
+            {info.log.map(([when, what]) => (
+              <div key={when + what} style={logRow}>
+                <dt className="mono" style={{ whiteSpace: "nowrap" }}>{when}</dt>
+                <dd style={{ fontSize: "0.9rem", color: "var(--dim)" }}>{what}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div>
-          <Reveal delay={0.1}>
-            <p className="mono" style={{ marginBottom: 30 }}>toolkit</p>
-          </Reveal>
+          <h2 className="mono section-label">toolkit</h2>
           <div style={{ display: "grid", gap: 24 }}>
-            {info.toolkit.map(([group, items], i) => (
-              <Reveal key={group} delay={0.1 + i * 0.04}>
-                <div style={kitRow}>
-                  <h3 className="mono" style={{ marginBottom: 6 }}>{group}</h3>
-                  <p style={{ fontSize: "0.92rem", color: "var(--dim)", lineHeight: 1.8 }}>{items}</p>
-                </div>
-              </Reveal>
+            {info.toolkit.map(([group, items]) => (
+              <div key={group} style={kitRow}>
+                <h3 className="mono" style={{ marginBottom: 6 }}>{group}</h3>
+                <p style={{ fontSize: "0.92rem", color: "var(--dim)", lineHeight: 1.8 }}>{items}</p>
+              </div>
             ))}
           </div>
         </div>

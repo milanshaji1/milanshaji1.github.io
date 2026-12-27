@@ -3,24 +3,18 @@
 
 export const person = {
   name: "Milan Shaji",
-  role: "Data & AI Systems",
+  role: "data science and analytics",
+  intro:
+    "I'm finishing Data Science and Business at QUT, and looking for a graduate or junior data analyst or data scientist role from February 2027.",
+  facts: "Gold Coast, open to relocating · Australian citizen",
   email: "milan.s.shaji@gmail.com",
   github: "https://github.com/milanshaji1",
   linkedin: "https://linkedin.com/in/milan-shaji",
   badgeText: "Explore my work",
   available: "available february 2027",
-  blurb: [
-    "Final-year student of",
-    "Data Science × Business at QUT.",
-    "I build systems",
-    "that stay running,",
-    "and never publish a number",
-    "code hasn't checked.",
-  ],
 };
 
-/* Boot sequence: the site re-checks its own published figures before
-   showing them, the same gate Dispatch runs before a brief publishes. */
+/* The opening counts these in, one after another. */
 export const claims = [
   { n: "71%", label: "spike-day recall", src: "6-mo backtest" },
   { n: "531/531", label: "pinches caught", src: "1,847 frames" },
@@ -53,7 +47,9 @@ export const works = [
     ],
     stack: "python · sql · geopandas · dbscan · duckdb · bigquery · power bi · dax · leaflet · mcp",
     shots: [{
-      src: "./media/transport-evidence.jpg",
+      name: "transport-evidence",
+      width: 1470,
+      height: 747,
       alt: "Gold Coast crash dashboard: the top 20 squares on a street map, coloured by who manages the road, with the selected square's crash counts",
       caption: "the public dashboard: crash hotspots on a street map, split by who manages the road",
     }],
@@ -78,7 +74,9 @@ export const works = [
     stack: "node.js · vanilla js · express · finnhub · fred · tradingview · github",
     shots: [
       {
-        src: "./media/paper-trail-dashboard.jpg",
+        name: "paper-trail-dashboard",
+        width: 1760,
+        height: 1251,
         alt: "PaperTrail dashboard: an amber oscilloscope of the live S&P 500, a macro index strip, and the Opportunity Radar ranking stocks 1–5 by momentum score across ~1,550 scanned names",
         caption: "the live terminal: S&P oscilloscope, macro strip, and the Opportunity Radar over ~1,550 scanned names",
       },
@@ -104,17 +102,23 @@ export const works = [
     stack: "python · duckdb · gradient boosting · claude api · github actions · streamlit",
     shots: [
       {
-        src: "./media/dispatch-dashboard.jpg",
+        name: "dispatch-dashboard",
+        width: 1600,
+        height: 1200,
         alt: "Dispatch dashboard showing tomorrow's spike risk per NEM region and 60 days of daily average spot prices",
         caption: "the live dashboard: spike risk per region, 60 days of real AEMO prices",
       },
       {
-        src: "./media/dispatch-brief.jpg",
+        name: "dispatch-brief",
+        width: 1600,
+        height: 1314,
         alt: "A published Dispatch daily brief; cited figures are highlighted where they were re-verified against the database",
         caption: "a published brief: every highlighted figure re-checked against the database first",
       },
       {
-        src: "./media/dispatch-evals.jpg",
+        name: "dispatch-evals",
+        width: 1493,
+        height: 1600,
         alt: "Golden-set evaluation table showing truth versus model answer with all rows correct, and backtest results JSON",
         caption: "the eval run and backtest output the headline numbers come from",
       },
@@ -139,7 +143,9 @@ export const works = [
     stack: "python · touchdesigner · mediapipe · claude api · pytest",
     shots: [
       {
-        src: "./media/gesture-canvas-concept.jpg",
+        name: "gesture-canvas-concept",
+        width: 1600,
+        height: 1200,
         alt: "Concept illustration of MediaPipe hand landmarks with a particle burst at the pinch point",
         caption: "concept illustration, not a screenshot: the live system needs a webcam",
       },
@@ -163,7 +169,9 @@ export const works = [
     stack: "touchdesigner · mediapipe · real-time compositing",
     shots: [
       {
-        src: "./media/handtracked-vfx.jpg",
+        name: "handtracked-vfx",
+        width: 1600,
+        height: 900,
         alt: "Live capture: three hand-framed regions, each showing a different filter applied to the camera feed",
         caption: "live capture: three regions, each a different filter, framed by finger-pairs",
       },
@@ -176,7 +184,6 @@ export const numbers = [
   { value: 531, suffix: "/531", label: "pinches caught" },
   { value: 30, suffix: "/30", label: "llm evals green" },
   { value: 94, suffix: "%", label: "cnn test accuracy" },
-  { value: 44, suffix: "", label: "tests gating the pipeline" },
   { value: 60, suffix: "", label: "tests, PaperTrail" },
   { prefix: "top ", value: 7, suffix: "%", label: "kaggle, ~3,500 entrants" },
 ];

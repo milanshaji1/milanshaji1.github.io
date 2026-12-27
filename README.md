@@ -2,17 +2,16 @@
 
 Personal portfolio for Milan Shaji, Data Science × Business (QUT, class of 2026).
 
-React + Vite + Framer Motion + Lenis. Design direction: the restraint of
+React + Vite + Lenis. Design direction: the restraint of
 p5aholic.me (hairline viewport frame, side toggles, thin type, grain) crossed
-with the motion language of dennissnellenberg.com (greeting preloader, name
-marquee, rotating badge, rolling links, magnetic pills, footer clock).
+with the motion language of dennissnellenberg.com (name marquee, rotating
+badge, rolling links, magnetic pills, footer clock).
 
 Functional details: dark/light theme and sans/monospaced typeface toggles
-(persisted), live Brisbane clock, expanding work rows with a cursor-following
-metric chip. Every figure on the site is a measured result: backtest, eval
-run, CI, or grade. All motion sits behind a reduced-motion gate (`?motion`
-forces it on for testing); without JavaScript or with reduced motion the page
-renders complete and static.
+(persisted), live Brisbane clock, expanding work rows. Every figure on the site is a measured result: backtest, eval
+run, CI, or grade. Motion is CSS, in one block at the end of `src/global.css`
+that applies only when the visitor has not asked for reduced motion; without
+JavaScript the page is still complete.
 
 ## Develop
 
@@ -82,5 +81,3 @@ Disable JavaScript when checking the production build: content and final metric
 values should be visible, projects should expand, and the Resume links should
 open the PDF directly. Motion, saved preferences, and the live clock are enabled
 after hydration, keeping server and initial browser markup identical.
-The original opening verification sequence then runs when motion is enabled;
-it does not obstruct the static page when JavaScript is unavailable.
