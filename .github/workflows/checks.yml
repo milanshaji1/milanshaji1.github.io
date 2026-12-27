@@ -1,0 +1,35 @@
+name: Checks
+
+# Runs on pull requests, and every Monday because the project repos and the
+# list of known vulnerabilities change without this repo changing. It never
+# deploys, and a failure here never holds up a deploy.
+on:
+  pull_request:
+  schedule:
+    - cron: "0 20 * * 0" # 6 am on Monday in Brisbane
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:browser
+      - run: npm run check:figures
+        if: ${{ !cancelled() }}
+      - run: npm audit
+        if: ${{ !cancelled() }}

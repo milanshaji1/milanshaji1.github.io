@@ -48,6 +48,8 @@ export async function openBrowser() {
          pictures and clips never load, and the opening never lifts. */
       "--disable-backgrounding-occluded-windows",
       "--disable-renderer-backgrounding",
+      /* GitHub's runners can refuse Chrome's sandbox, and only ever open this site. */
+      ...(process.env.CI ? ["--no-sandbox"] : []),
       "about:blank",
     ],
     { stdio: ["ignore", "ignore", "pipe"] }
@@ -116,6 +118,8 @@ export async function openBrowser() {
       socket.close();
       chrome.kill();
       await closed;
+      /* Chrome's helper processes can hold this open, which keeps Node running. */
+      chrome.stderr.destroy();
       rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
     },
   };

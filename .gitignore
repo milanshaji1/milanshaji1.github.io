@@ -3,3 +3,7 @@ dist
 .DS_Store
 *.local
 .prerender-*
+
+# built by npm run build
+public/Milan-Shaji-Resume.pdf
+public/og.png

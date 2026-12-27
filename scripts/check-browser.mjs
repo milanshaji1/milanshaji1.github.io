@@ -12,8 +12,9 @@ const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let browser, server, home;
 
-/* Each check has its own page, so several can run at once. */
-describe("the built site", { concurrency: 5 }, () => {
+/* Each check has its own page, so several can run at once. One that is still
+   waiting after three minutes fails. */
+describe("the built site", { concurrency: 5, timeout: 180_000 }, () => {
   before(async () => {
     server = await preview({ preview: { port: 4178, strictPort: false }, logLevel: "warn" });
     home = server.resolvedUrls.local[0];

@@ -1,83 +1,69 @@
 # milanshaji1.github.io
 
-Personal portfolio for Milan Shaji, Data Science × Business (QUT, class of 2026).
+My portfolio, live at [milanshaji.com](https://milanshaji.com). It's built with React, Vite and plain CSS, and prerendered to a single HTML page, so all of it can be read without JavaScript.
 
-React + Vite + Lenis. Design direction: the restraint of
-p5aholic.me (hairline viewport frame, side toggles, thin type, grain) crossed
-with the motion language of dennissnellenberg.com (name marquee, rotating
-badge, rolling links, magnetic pills, footer clock).
+The look borrows from two sites I like: the restraint of p5aholic.me (hairline frame, thin type, side switches, grain) and the movement of dennissnellenberg.com (the opening curtain, the big name, the round badge, rolling links, magnetic buttons).
 
-Functional details: dark/light theme and sans/monospaced typeface toggles
-(persisted), live Brisbane clock, expanding work rows. Every figure on the site is a measured result: backtest, eval
-run, CI, or grade. Motion is CSS, in one block at the end of `src/global.css`
-that applies only when the visitor has not asked for reduced motion; without
-JavaScript the page is still complete.
+The site opens by counting in four results from the projects, then the curtain lifts. If a visitor's device asks for less motion, they go straight to the page and nothing on it moves.
+
+## Where the figures come from
+
+Every project result on the site is stored in that project's repo. `npm run check:figures` reads those files from GitHub and compares them with the site, its opening, the share card and the resume. It fails if any of them says something different, or if the site shows a percentage or an "N of M" that no file backs up.
+
+The check runs on pull requests and every Monday, since the project repos can change without this one. Deploys skip it, so a change in another repo can't block an edit to the resume.
+
+Facts about me, such as sales results and the Kaggle placing, have no file to check against.
 
 ## Develop
 
+You need Node 22.12 or later, and Chrome or Chromium for the PDF, the share card and the browser checks. Set `CHROME_PATH` if yours isn't found.
+
 ```sh
 npm install
-npm run dev        # http://localhost:4177
+npm run build     # once, to make the resume PDF and the share card
+npm run dev       # http://localhost:4177
 ```
 
-## Editing the resume
+| To change | Edit |
+| --- | --- |
+| any text on the site | `src/content.js` |
+| the resume | `resume/resume.html` |
+| the card shown when the site is shared | `scripts/og-card.html` |
+| the title and description in search results | `index.html` |
 
-`resume/resume.html` is the only source of truth for the resume: a
-self-contained HTML file tuned to fit exactly two A4 pages. To update it:
+| Command | What it does |
+| --- | --- |
+| `npm run build` | makes the PDF, the share card and the site in `dist/` |
+| `npm run build:site` | makes the site only, then checks its HTML |
+| `npm run preview` | serves `dist/` |
+| `npm run check:browser` | opens `dist/` in Chrome at laptop and phone sizes |
+| `npm run check:figures` | compares the figures with the project repos |
 
-1. Edit `resume/resume.html`.
-2. Commit and push to `main`.
+The browser checks cover the opening, the first screen, links to a single project, text contrast in both themes, printing, the resume viewer and visitors who have asked for less motion. Tabbing through the PDF inside the resume viewer still needs a person: open it, press Tab and Shift+Tab through the buttons and the PDF, then Escape. Focus should return to the link that opened it.
 
-That's it. A GitHub Action re-renders it to `public/Milan-Shaji-Resume.pdf`
-(headless Chrome, `scripts/build-resume.mjs`) and redeploys the whole site,
-so the PDF served on the live site and the one inside the in-page viewer are
-always built from what's actually in the repo. If an edit pushes the resume
-past two pages, the build fails loudly instead of shipping a bad PDF. Fix it
-by tightening `@page` margin, `line-height`, or `.entry` spacing in the
-`<style>` block rather than by cutting content.
+## The resume
 
-To preview the PDF locally before pushing:
+`resume/resume.html` is the only source for the PDF, which has to come out at two A4 pages. Run `npm run resume` to see the result in `public/Milan-Shaji-Resume.pdf`, then push to `main` to publish it. If an edit runs past two pages the build stops, and the live site keeps the last good version. Tighten the `@page` margin, the line height or the `.entry` spacing before cutting any content.
+
+The PDF and `public/og.png` are built on every deploy and aren't stored in git.
+
+## Pictures and clips
+
+Each picture needs a full-size copy and one 800 px wide, which phones load:
 
 ```sh
-npm run resume     # writes public/Milan-Shaji-Resume.pdf
+cwebp -q 82 -m 6 in.png -o public/media/NAME.webp
+cwebp -q 80 -m 6 -resize 800 0 in.png -o public/media/NAME-800.webp
 ```
 
-Requires Chrome or Chromium on your machine (auto-detected; set `CHROME_PATH`
-to point at a specific binary). CI installs Chrome itself, so nothing extra
-is needed there.
+A clip is an MP4 with a still of the same name, `NAME.webp`, to show before it plays. Moving its index to the front lets it start before it has fully loaded:
 
-## Deploy (GitHub Pages via Actions)
+```sh
+ffmpeg -i in.mp4 -an -c:v copy -movflags +faststart public/media/NAME.mp4
+```
 
-Push to `main` and `.github/workflows/deploy.yml` builds the resume, builds
-the site (`npm run build`), and deploys `dist/` to GitHub Pages automatically.
+Then list it under its project in `src/content.js` with its width, height, a description for screen readers and a caption.
 
-One-time repo setup:
+## Deploy
 
-1. Push this repo to `milanshaji1/milanshaji1.github.io` (or import history
-   from the current live repo, then replace its contents with this one).
-2. Repo → **Settings → Pages** → Source: **GitHub Actions** (not "Deploy from
-   a branch" — the workflow needs to own the deploy).
-3. Same page → Custom domain → `milanshaji.com` → Save, then tick
-   **Enforce HTTPS** once DNS has propagated.
-
-No manual build step or `dist/` push is needed after that: edit the resume,
-edit content, or edit code, push, and the live site updates itself.
-
-## Static HTML and résumé keyboard checks
-
-`npm run build:site` builds the browser bundle, prerenders the same React tree
-into `dist/index.html`, and checks that the initial response includes the
-portfolio and every project. `npm run build` also regenerates the résumé and
-social image, as it does in CI. Use `npm run preview` to review the built site;
-the Vite development server is client-rendered.
-
-The résumé uses a native modal dialog, an explicit Tab loop, and focus guards
-around the embedded PDF. To verify it, open Resume from both the header and
-footer, use Tab and Shift+Tab through the controls and PDF, then close with
-Escape, Close, and a backdrop click. Focus should return to the link used to
-open it, and the underlying page should remain inert while it is open.
-
-Disable JavaScript when checking the production build: content and final metric
-values should be visible, projects should expand, and the Resume links should
-open the PDF directly. Motion, saved preferences, and the live clock are enabled
-after hydration, keeping server and initial browser markup identical.
+Pushing to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). This only had to be set up once, in the repo's Settings → Pages: source "GitHub Actions", custom domain `milanshaji.com`, and Enforce HTTPS.
