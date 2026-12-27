@@ -1,9 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useMotionOK } from "../motion-ok.jsx";
 
 const PDF = "./Milan-Shaji-Resume.pdf";
 const Ctx = createContext(() => {});
+
+/* Many phone browsers cannot show a PDF inside a page, so they get the file. */
+const PHONE = "(max-width: 760px)";
 
 /* Reads the resume in place instead of forcing a download.
    Escape or a click outside closes it; downloading is still one click. */
@@ -19,15 +20,12 @@ export function ResumeProvider({ children }) {
   return (
     <Ctx.Provider value={show}>
       {children}
-      <AnimatePresence>
-        {open && <ResumeDialog onClose={close} opener={opener} />}
-      </AnimatePresence>
+      {open && <ResumeDialog onClose={close} opener={opener} />}
     </Ctx.Provider>
   );
 }
 
 function ResumeDialog({ onClose, opener }) {
-  const motionOK = useMotionOK();
   const dialog = useRef(null);
   const closeButton = useRef(null);
   const downloadLink = useRef(null);
@@ -63,7 +61,7 @@ function ResumeDialog({ onClose, opener }) {
   }, [opener]);
 
   return (
-    <motion.dialog
+    <dialog
       ref={dialog}
       className="resume-dialog"
       style={backdrop}
@@ -71,21 +69,10 @@ function ResumeDialog({ onClose, opener }) {
       onKeyDown={trapTab}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
-      initial={motionOK ? { opacity: 0 } : false}
-      animate={{ opacity: 1 }}
-      exit={motionOK ? { opacity: 0 } : undefined}
-      transition={{ duration: 0.25 }}
       aria-modal="true"
       aria-label="Resume"
     >
-      <motion.div
-        style={panel}
-        onClick={(e) => e.stopPropagation()}
-        initial={motionOK ? { y: 24, opacity: 0 } : false}
-        animate={{ y: 0, opacity: 1 }}
-        exit={motionOK ? { y: 16, opacity: 0 } : undefined}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      >
+      <div className="resume-panel" style={panel} onClick={(e) => e.stopPropagation()}>
         <span className="focus-sentinel" tabIndex={0} onFocus={() => pdf.current.focus()} />
         <header style={bar}>
           <span className="mono">milan shaji · resume</span>
@@ -113,12 +100,28 @@ function ResumeDialog({ onClose, opener }) {
           </div>
         </object>
         <span className="focus-sentinel" tabIndex={0} onFocus={() => downloadLink.current.focus()} />
-      </motion.div>
-    </motion.dialog>
+      </div>
+    </dialog>
   );
 }
 
-export const useResume = () => useContext(Ctx);
+export function ResumeLink({ children, ...link }) {
+  const open = useContext(Ctx);
+  return (
+    <a
+      {...link}
+      href={PDF}
+      onClick={(event) => {
+        const newTab = event.metaKey || event.ctrlKey || event.shiftKey;
+        if (newTab || matchMedia(PHONE).matches) return;
+        event.preventDefault();
+        open(event.currentTarget);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
 
 const backdrop = {
   position: "fixed",
@@ -151,10 +154,10 @@ const bar = {
   gap: "8px 16px",
   justifyContent: "space-between",
   alignItems: "center",
-  padding: "12px 16px",
+  padding: "4px 16px",
   borderBottom: "1px solid var(--hairline)",
 };
-const link = { color: "var(--fg)", cursor: "pointer" };
+const link = { display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--fg)", cursor: "pointer" };
 const doc = { width: "100%", height: "100%", border: 0, background: "#3a3a3a" };
 const fallback = {
   display: "grid",

@@ -1,64 +1,58 @@
-import { motion } from "framer-motion";
-import { useMotionOK } from "../motion-ok.jsx";
-
-/* Screenshots of the running system. Click opens the full-size capture.
-   Every image here is a real capture — nothing is a mockup. */
+/* One to a row, at their own proportions. A picture opens at full size when it
+   is clicked, and phones load a smaller copy. A video waits to be played.
+   The README says how to add or replace one. */
 export default function Shots({ shots }) {
-  const motionOK = useMotionOK();
-  if (!shots?.length) return null;
+  return shots.map((shot) => (
+    <figure key={shot.name} className="shot-row">
+      {shot.video ? <Clip {...shot} /> : <Picture {...shot} />}
+      <figcaption className="mono" style={cap}>{shot.caption}</figcaption>
+    </figure>
+  ));
+}
 
-  /* a lone screenshot shouldn't swallow the viewport */
-  const single = shots.length === 1;
-
+function Picture({ name, width, height, alt, caption }) {
   return (
-    <div style={{ ...grid, maxWidth: single ? 760 : "none" }}>
-      {shots.map((s, i) => (
-        <motion.figure
-          key={s.src}
-          style={fig}
-          initial={motionOK ? { opacity: 0, y: 16 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <a href={s.src} target="_blank" rel="noopener" style={frame} aria-label={`Open full-size: ${s.caption}`}>
-            <motion.img
-              src={s.src}
-              alt={s.alt}
-              loading="lazy"
-              decoding="async"
-              style={img}
-              whileHover={motionOK ? { scale: 1.03 } : undefined}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            />
-          </a>
-          <figcaption className="mono" style={cap}>
-            {s.caption}
-          </figcaption>
-        </motion.figure>
-      ))}
-    </div>
+    <a
+      href={`./media/${name}.webp`}
+      target="_blank"
+      rel="noopener"
+      style={frame}
+      aria-label={`Open full size: ${caption}`}
+    >
+      <img
+        className="shot"
+        src={`./media/${name}.webp`}
+        srcSet={`./media/${name}-800.webp 800w, ./media/${name}.webp ${width}w`}
+        sizes="(max-width: 1100px) 92vw, 940px"
+        width={width}
+        height={height}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        style={media}
+      />
+    </a>
   );
 }
 
-const grid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-  gap: "clamp(16px, 2.5vw, 28px)",
-  paddingBottom: 40,
-};
-const fig = { margin: 0, display: "grid", gap: 10 };
-const frame = {
-  display: "block",
-  overflow: "hidden",
-  border: "1px solid var(--hairline)",
-  background: "#101112",
-  aspectRatio: "4 / 3",
-};
-const img = {
-  width: "100%",
-  height: "100%",
-  objectFit: "cover",
-  objectPosition: "top center",
-  display: "block",
-};
+function Clip({ name, width, height, alt }) {
+  return (
+    <video
+      controls
+      loop
+      playsInline
+      preload="none"
+      poster={`./media/${name}.webp`}
+      width={width}
+      height={height}
+      aria-label={alt}
+      style={{ ...frame, ...media }}
+    >
+      <source src={`./media/${name}.mp4`} type="video/mp4" />
+    </video>
+  );
+}
+
+const frame = { display: "block", overflow: "hidden", border: "1px solid var(--hairline)" };
+const media = { display: "block", width: "100%", height: "auto" };
 const cap = { lineHeight: 1.6 };

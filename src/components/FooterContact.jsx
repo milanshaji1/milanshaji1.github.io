@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { person } from "../content.js";
-import { Magnetic, Reveal, RollingLink } from "./bits.jsx";
-import { useResume } from "./ResumeViewer.jsx";
+import { Magnetic, RollingLink } from "./bits.jsx";
+import { ResumeLink } from "./ResumeViewer.jsx";
+import Toggles from "./Toggles.jsx";
+
+const figuresCheck = `${person.github}/milanshaji1.github.io/blob/HEAD/scripts/check-figures.mjs`;
 
 /* Snellenberg's footer, faithfully: huge invitation, magnetic blue
    pill + email pill on a hairline, then VERSION / LOCAL TIME / SOCIALS. */
@@ -21,8 +24,7 @@ function Clock() {
   return <span>{t ? `${t.toUpperCase()} AEST` : "Brisbane · AEST"}</span>;
 }
 
-export default function FooterContact() {
-  const openResume = useResume();
+export default function FooterContact({ preferences }) {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async (e) => {
@@ -40,76 +42,64 @@ export default function FooterContact() {
   return (
     <footer id="contact" style={wrap}>
       <div className="shell">
-        <Reveal>
-          <h2 style={huge}>
-            Let&rsquo;s work
-            <br />
-            together
-          </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div style={pillRow}>
-            <div style={pillRule} aria-hidden="true" />
-            <Magnetic>
-              <a className="pill blue" href={"mailto:" + person.email}>
-                Get in touch
-              </a>
-            </Magnetic>
-            <Magnetic strength={0.2}>
-              <button
-                className="pill"
-                onClick={copyEmail}
-                aria-label={`Copy email address ${person.email}`}
-              >
-                {copied ? "copied ✓" : person.email}
-              </button>
-            </Magnetic>
+        <h2 style={huge}>
+          Let&rsquo;s work
+          <br />
+          together
+        </h2>
+        <div style={pillRow}>
+          <div style={pillRule} aria-hidden="true" />
+          <Magnetic>
+            <a className="pill blue" href={"mailto:" + person.email}>
+              Get in touch
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.2}>
+            <button
+              className="pill"
+              onClick={copyEmail}
+              aria-label={`Copy email address ${person.email}`}
+            >
+              {copied ? "copied ✓" : person.email}
+            </button>
+            <span role="status" className="sr-only">{copied ? "Email address copied" : ""}</span>
+          </Magnetic>
+        </div>
+        <div style={meta}>
+          <div>
+            <p className="mono" style={metaLabel}>version</p>
+            <p style={metaValue}>2026 © Milan Shaji</p>
           </div>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <div style={meta}>
-            <div>
-              <p className="mono" style={metaLabel}>version</p>
-              <p style={metaValue}>2026 © Milan Shaji</p>
-            </div>
-            <div>
-              <p className="mono" style={metaLabel}>local time</p>
-              <p style={metaValue}>
-                <Clock />
-              </p>
-            </div>
-            <div>
-              <p className="mono" style={metaLabel}>status</p>
-              <p style={metaValue}>{person.available}</p>
-            </div>
-            <div style={{ marginLeft: "auto" }}>
-              <p className="mono" style={metaLabel}>socials</p>
-              <div style={{ display: "flex", gap: 22 }}>
-                <RollingLink href={person.linkedin} rel="noopener" style={social}>
-                  LinkedIn
-                </RollingLink>
-                <RollingLink href={person.github} rel="noopener" style={social}>
-                  GitHub
-                </RollingLink>
-                <RollingLink
-                  href="./Milan-Shaji-Resume.pdf"
-                  style={social}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openResume(e.currentTarget);
-                  }}
-                >
-                  Resume
-                </RollingLink>
-              </div>
+          <div>
+            <p className="mono" style={metaLabel}>local time</p>
+            <p style={metaValue}>
+              <Clock />
+            </p>
+          </div>
+          <div>
+            <p className="mono" style={metaLabel}>status</p>
+            <p style={metaValue}>{person.available}</p>
+          </div>
+          <div style={{ marginLeft: "auto" }}>
+            <p className="mono" style={metaLabel}>socials</p>
+            <div style={{ display: "flex", gap: 22 }}>
+              <RollingLink href={person.linkedin} rel="noopener" style={social}>
+                LinkedIn
+              </RollingLink>
+              <RollingLink href={person.github} rel="noopener" style={social}>
+                GitHub
+              </RollingLink>
+              <ResumeLink className="roll" style={social}>
+                <span data-label="Resume">Resume</span>
+              </ResumeLink>
             </div>
           </div>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <p className="mono" style={{ marginTop: 40 }}>
-            every number on this site is a measured result: backtest, eval run, ci, or grade.
-          </p>
-        </Reveal>
+        </div>
+        <Toggles preferences={preferences} className="toggles-footer" />
+        <p className="mono" style={{ marginTop: 40 }}>
+          <a href={figuresCheck} rel="noopener" style={{ textDecoration: "underline" }}>a script</a> compares
+          the project figures on this page with the results in each repo.
+        </p>
       </div>
     </footer>
   );

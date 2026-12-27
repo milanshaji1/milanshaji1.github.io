@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { person } from "../content.js";
 import { RollingLink } from "./bits.jsx";
-import { useResume } from "./ResumeViewer.jsx";
-import { useMotionOK } from "../motion-ok.jsx";
+import { ResumeLink } from "./ResumeViewer.jsx";
 
 const NAV = [
   ["Work", "#work"],
@@ -12,136 +10,74 @@ const NAV = [
   ["Contact", "#contact"],
 ];
 
-/* Yamada marks the current page with a ● — here the bullet tracks
-   whichever section is in view. */
+/* Two of these side by side, moved left by the width of one, repeat for ever. */
+const NAMES = `${person.name} · `.repeat(3);
+
+/* Yamada marks the current page with a dot. Here it follows whichever
+   section is in view. */
 function useActiveSection() {
   const [active, setActive] = useState("");
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive("#" + e.target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive("#" + entry.target.id);
         }
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
-    NAV.forEach(([, href]) => {
-      const el = document.querySelector(href);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
+    for (const [, href] of NAV) observer.observe(document.querySelector(href));
+    return () => observer.disconnect();
   }, []);
   return active;
 }
 
-/* Hero = Yamada's quiet top-left identity + left nav column,
-   with Snellenberg's giant name marquee and rotating badge below. */
-export default function Hero({ booted }) {
-  const motionOK = useMotionOK();
-  const show = booted || !motionOK;
+/* Yamada's quiet identity and nav column on the left, what I'm looking for on
+   the right, and Snellenberg's giant scrolling name and turning badge
+   underneath. The parts wait behind the opening, then rise into place as it
+   lifts. */
+export default function Hero({ opening }) {
   const active = useActiveSection();
-  const openResume = useResume();
+  const stage = opening === "counting" ? " waiting" : opening ? " arriving" : "";
 
   return (
-    <section id="top" style={wrap} aria-label="Introduction">
-      <div className="shell" style={{ position: "relative", height: "100%" }}>
-        {/* identity, top-left */}
-        <motion.header
-          style={ident}
-          initial={motionOK ? { opacity: 0, y: 14 } : false}
-          animate={show ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.15 }}
-        >
-          <h1 style={identName}>{person.name}</h1>
-          <p className="mono">{person.role.toLowerCase()}</p>
-        </motion.header>
-
-        {/* nav column, Yamada-style */}
-        <motion.nav
-          aria-label="Site"
-          style={navCol}
-          initial={motionOK ? { opacity: 0 } : false}
-          animate={show ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          {NAV.map(([label, href]) => (
-            <span key={href} className={"nav-item" + (active === href ? " active" : "")}>
-              <span className="nav-dot" aria-hidden="true" />
-              <RollingLink href={href} style={navLink}>
-                {label}
-              </RollingLink>
-            </span>
-          ))}
-          <span className="nav-item">
-            <span className="nav-dot" aria-hidden="true" />
-            <RollingLink
-              href="./Milan-Shaji-Resume.pdf"
-              style={navLink}
-              onClick={(e) => {
-                e.preventDefault();
-                openResume(e.currentTarget);
-              }}
-            >
-              Resume
-            </RollingLink>
-          </span>
-        </motion.nav>
-
-        {/* blurb, bottom-right (Yamada's bio block) */}
-        <motion.p
-          className="hero-blurb"
-          initial={motionOK ? { opacity: 0, y: 16 } : false}
-          animate={show ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.55 }}
-        >
-          {person.blurb.map((line, i) => (
-            <span key={i}>
-              {line}
-              {i < person.blurb.length - 1 && <br />}
-            </span>
-          ))}
-        </motion.p>
-      </div>
-
-      {/* giant name marquee (Snellenberg) */}
-      <motion.div
-        style={marqueeWrap}
-        initial={motionOK ? { opacity: 0, y: 40 } : false}
-        animate={show ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div
-          aria-hidden="true"
-          style={{
-            ...marqueeTrack,
-            animation: motionOK ? "marquee-x 28s linear infinite" : "none",
-          }}
-        >
-          <span style={marqueeText}>
-            {person.name} · {person.name} · {person.name} ·&nbsp;
-          </span>
-          <span style={marqueeText}>
-            {person.name} · {person.name} · {person.name} ·&nbsp;
-          </span>
+    <section id="top" className={"hero" + stage} aria-label="Introduction">
+      <div className="shell hero-grid">
+        <div>
+          <header>
+            <h1 style={name}>{person.name}</h1>
+            <p className="mono">{person.role}</p>
+          </header>
+          <nav className="hero-nav" aria-label="Site">
+            {NAV.map(([label, href]) => (
+              <span key={href} className={"nav-item" + (active === href ? " active" : "")}>
+                <span className="nav-dot" aria-hidden="true" />
+                <RollingLink href={href} style={navLink}>
+                  {label}
+                </RollingLink>
+              </span>
+            ))}
+          </nav>
         </div>
 
-        {/* rotating location badge — solid disc, Snellenberg-style */}
-        <a
-          href="#work"
-          style={badge}
-          aria-label={person.badgeText}
-          title="View recent work"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 100 100"
-            style={{
-              width: "100%",
-              height: "100%",
-              animation: motionOK ? "spin 14s linear infinite" : "none",
-            }}
-          >
+        <div className="hero-intro">
+          <p style={intro}>{person.intro}</p>
+          <p className="mono" style={facts}>{person.facts}</p>
+          <div style={links}>
+            <ResumeLink className="pill small blue">Resume</ResumeLink>
+            <a className="pill small" href={person.linkedin} rel="noopener">LinkedIn</a>
+            <a className="pill small" href={person.github} rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div className="hero-marquee" style={marquee}>
+        <div className="marquee-track" aria-hidden="true" style={track}>
+          <span style={bigName}>{NAMES}</span>
+          <span style={bigName}>{NAMES}</span>
+        </div>
+        <a href="#work" style={badge} aria-label={person.badgeText}>
+          <svg className="badge-ring" aria-hidden="true" viewBox="0 0 100 100" style={badgeRing}>
             <defs>
               <path id="badge-circle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
             </defs>
@@ -153,58 +89,44 @@ export default function Hero({ booted }) {
           </svg>
           <span style={badgeArrow} aria-hidden="true">↓</span>
         </a>
-      </motion.div>
+      </div>
+      <p className="mono hero-copyright" aria-hidden="true">© {person.name.toLowerCase()}</p>
     </section>
   );
 }
 
-const wrap = {
-  position: "relative",
-  minHeight: "100vh",
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "space-between",
-  paddingTop: 42,
-  overflow: "hidden",
-};
-const ident = { paddingTop: 26 };
-const identName = {
-  fontFamily: "var(--font-body)",
+const name = {
   fontWeight: 300,
   fontSize: "clamp(1.6rem, 3vw, 2.1rem)",
   letterSpacing: "0.01em",
   lineHeight: 1.2,
 };
-const navCol = {
-  display: "grid",
-  gap: 6,
-  justifyItems: "start",
-  marginTop: "9vh",
-};
 const navLink = {
-  fontWeight: 400,
   fontSize: "1.02rem",
   color: "var(--fg)",
-  lineHeight: 1.6,
 };
-const marqueeWrap = {
+const intro = {
+  fontWeight: 300,
+  fontSize: "clamp(1.35rem, 2.3vw, 2.05rem)",
+  lineHeight: 1.35,
+  letterSpacing: "-0.005em",
+  maxWidth: "32ch",
+  textWrap: "pretty",
+};
+const facts = { marginTop: 20, fontSize: "0.78rem" };
+const links = { display: "flex", flexWrap: "wrap", gap: 10, marginTop: 26 };
+const marquee = {
   position: "relative",
   borderTop: "1px solid var(--hairline)",
   padding: "2.5vh 0 3.5vh",
   marginTop: "6vh",
 };
-const marqueeTrack = {
-  display: "flex",
-  whiteSpace: "nowrap",
-  width: "max-content",
-};
-const marqueeText = {
-  fontFamily: "var(--font-body)",
-  fontWeight: 400,
+const track = { display: "flex", width: "max-content" };
+const bigName = {
+  whiteSpace: "pre",
   fontSize: "clamp(5rem, 15.5vw, 13.5rem)",
   lineHeight: 1.0,
   letterSpacing: "-0.025em",
-  display: "inline-block",
 };
 const badge = {
   position: "absolute",
@@ -216,6 +138,7 @@ const badge = {
   background: "var(--fg)",
   display: "var(--badge-display, block)",
 };
+const badgeRing = { width: "100%", height: "100%" };
 const badgeArrow = {
   position: "absolute",
   inset: 0,

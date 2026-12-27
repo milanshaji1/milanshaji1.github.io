@@ -1,127 +1,95 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect } from "react";
 import { works } from "../content.js";
-import { Counter, Reveal } from "./bits.jsx";
 import Shots from "./Shots.jsx";
-import { useMotionOK } from "../motion-ok.jsx";
 
-/* Yamada's thin-title project list, Snellenberg's row interaction:
-   hover indents the title and floats a mono metric chip at the cursor;
-   click expands the row in place. */
+/* An address such as milanshaji.com/#dispatch opens that project. */
+function useProjectAddress() {
+  useEffect(() => {
+    const openProject = () => {
+      const project = document.getElementById(location.hash.slice(1));
+      const row = project?.querySelector("details");
+      if (!row) return;
+      row.open = true;
+      project.scrollIntoView();
+    };
+    openProject();
+    addEventListener("hashchange", openProject);
+    return () => removeEventListener("hashchange", openProject);
+  }, []);
+}
+
+/* Chrome prints closed projects with the help of the print styles. Safari and
+   Firefox leave them out, so they are opened for printing and closed again. */
+function useOpenForPrinting() {
+  useEffect(() => {
+    const closed = [];
+    const openAll = () => {
+      closed.push(...document.querySelectorAll("#work details:not([open])"));
+      for (const row of closed) row.open = true;
+    };
+    const putBack = () => {
+      for (const row of closed.splice(0)) row.open = false;
+    };
+    addEventListener("beforeprint", openAll);
+    addEventListener("afterprint", putBack);
+    return () => {
+      removeEventListener("beforeprint", openAll);
+      removeEventListener("afterprint", putBack);
+    };
+  }, []);
+}
+
+/* Yamada's thin-title project list, Snellenberg's row interaction: hover
+   indents the title, click expands the row in place. The browser does the
+   opening and closing, so it works before the script loads. The first project
+   starts open. */
 export default function Work() {
-  const motionOK = useMotionOK();
-  const [open, setOpen] = useState(null);
-  const [hover, setHover] = useState(null);
-  const chipX = useMotionValue(0);
-  const chipY = useMotionValue(0);
-  const sx = useSpring(chipX, { stiffness: 200, damping: 24 });
-  const sy = useSpring(chipY, { stiffness: 200, damping: 24 });
-  const fine = useRef(
-    typeof window !== "undefined" && matchMedia("(pointer: fine)").matches
-  );
-
-  const onMove = (e) => {
-    chipX.set(e.clientX + 18);
-    chipY.set(e.clientY + 14);
-  };
+  useProjectAddress();
+  useOpenForPrinting();
 
   return (
     <section id="work" className="invert" style={wrap}>
       <div className="shell">
-        <Reveal>
-          <p className="mono" style={{ marginBottom: 34 }}>recent work</p>
-        </Reveal>
-        <div>
-          {works.map((w) => {
-            const isOpen = open === w.id;
-            return (
-              <Reveal key={w.id}>
-                <article style={row}>
-                  <details name="portfolio-project" open={isOpen} onToggle={(e) => {
-                    if (e.currentTarget.open) setOpen(w.id);
-                    else setOpen((current) => current === w.id ? null : current);
-                  }}>
-                    <summary
-                      className="work-rowhead"
-                      onPointerEnter={() => setHover(w.id)}
-                      onPointerLeave={() => setHover(null)}
-                      onPointerMove={onMove}
-                    >
-                      <h3 style={{ display: "block", minWidth: 0 }}>
-                        <motion.span
-                          style={rowTitle}
-                          animate={motionOK && hover === w.id ? { x: 16 } : { x: 0 }}
-                          transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
-                        >
-                          {w.title}
-                        </motion.span>
-                        <span className="mono" style={rowCaption}>{w.caption}</span>
-                      </h3>
-                      <span className="work-plus" style={rowPlus} aria-hidden="true" />
-                    </summary>
-                    <motion.div
-                      key="detail"
-                      initial={false}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-                      style={{ overflow: "hidden" }}
-                    >
-                      <div className="work-detail">
-                        <div style={detailCopy}>
-                          {w.body.map((p, i) => (
-                            <p key={i} style={para}>{p}</p>
-                          ))}
-                          <p className="mono" style={{ marginTop: 14 }}>{w.stack}</p>
-                          {w.link ? (
-                            <a href={w.link} rel="noopener" style={ghLink}>
-                              {w.linkLabel} →
-                            </a>
-                          ) : (
-                            <span className="mono" style={{ display: "inline-block", marginTop: 16 }}>
-                              {w.linkLabel}
-                            </span>
-                          )}
-                        </div>
-                        <ul style={metricList}>
-                          {w.metrics.map((m, i) => (
-                            <li key={i} style={metricItem}>
-                              <span style={metricValue}>
-                                {"raw" in m ? m.raw : <Counter value={m.value} suffix={m.suffix} />}
-                              </span>
-                              <span className="mono" style={{ letterSpacing: "0.04em" }}>{m.label}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <Shots shots={w.shots} />
-                    </motion.div>
-                  </details>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
+        <h2 className="mono section-label">recent work</h2>
+        {works.map((w, i) => (
+          <article key={w.id} id={w.id} style={row}>
+            <details open={i === 0}>
+              <summary className="work-rowhead">
+                <h3 style={{ minWidth: 0 }}>
+                  <span className="work-title" style={rowTitle}>{w.title}</span>
+                  <span className="mono" style={rowCaption}>{w.caption}</span>
+                  <span className="mono" style={rowResult}>{w.result}</span>
+                </h3>
+                <span className="work-plus" style={rowPlus} aria-hidden="true" />
+              </summary>
+              <div className="work-detail">
+                <div style={detailCopy}>
+                  {w.body.map((p) => (
+                    <p key={p} style={para}>{p}</p>
+                  ))}
+                  <p className="mono" style={{ marginTop: 14 }}>{w.stack}</p>
+                  <p style={linkRow}>
+                    {w.links.map(([label, href]) => (
+                      <a key={href} href={href} rel="noopener" style={link}>{label} →</a>
+                    ))}
+                  </p>
+                </div>
+                {w.metrics.length > 0 && (
+                  <ul style={metricList}>
+                    {w.metrics.map(({ value, label }) => (
+                      <li key={label} style={metricItem}>
+                        <span style={metricValue}>{value}</span>
+                        <span className="mono" style={{ letterSpacing: "0.04em" }}>{label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <Shots shots={w.shots} />
+            </details>
+          </article>
+        ))}
       </div>
-
-      {/* cursor metric chip */}
-      {motionOK && fine.current && (
-        <AnimatePresence>
-          {hover && !open && (
-            <motion.div
-              key={hover}
-              className="mono"
-              style={{ ...chip, x: sx, y: sy }}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.2 }}
-              aria-hidden="true"
-            >
-              {works.find((w) => w.id === hover)?.hoverline}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
     </section>
   );
 }
@@ -129,7 +97,6 @@ export default function Work() {
 const wrap = { padding: "10vh 0 14vh" };
 const row = { borderTop: "1px solid var(--hairline)" };
 const rowTitle = {
-  fontFamily: "var(--font-body)",
   fontWeight: 300,
   fontSize: "clamp(2.5rem, 6.5vw, 5.2rem)",
   lineHeight: 1.02,
@@ -137,32 +104,16 @@ const rowTitle = {
   display: "inline-block",
 };
 const rowCaption = { display: "block", marginTop: 10 };
+const rowResult = { display: "block", marginTop: 4, color: "var(--fg)" };
 const rowPlus = { fontWeight: 300, fontSize: "1.6rem", color: "var(--dim)" };
 const detailCopy = { maxWidth: "62ch" };
 const para = { color: "var(--dim)", fontSize: "0.96rem", marginBottom: 12 };
-const ghLink = {
-  display: "inline-block",
-  marginTop: 16,
+const linkRow = { display: "flex", flexWrap: "wrap", gap: "12px 28px", marginTop: 16 };
+const link = {
   fontSize: "0.9rem",
   borderBottom: "1px solid var(--dim)",
   paddingBottom: 2,
 };
 const metricList = { listStyle: "none", display: "grid", gap: 18, alignContent: "start" };
 const metricItem = { display: "grid", gap: 2, borderLeft: "1px solid var(--hairline)", paddingLeft: 18 };
-const metricValue = {
-  fontFamily: "var(--font-body)",
-  fontWeight: 400,
-  fontSize: "1.7rem",
-  lineHeight: 1.15,
-};
-const chip = {
-  position: "fixed",
-  top: 0,
-  left: 0,
-  zIndex: 60,
-  pointerEvents: "none",
-  background: "var(--bg)",
-  border: "1px solid var(--hairline)",
-  padding: "8px 12px",
-  color: "var(--fg)",
-};
+const metricValue = { fontSize: "1.7rem", lineHeight: 1.15 };

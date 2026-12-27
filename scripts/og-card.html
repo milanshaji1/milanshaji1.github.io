@@ -8,12 +8,12 @@
 <style>
   @font-face {
     font-family: "Archivo";
-    src: url("../src/fonts/archivo-300-latin.woff2") format("woff2");
+    src: url("../src/fonts/archivo-latin.woff2") format("woff2");
     font-weight: 300; font-display: block;
   }
   @font-face {
     font-family: "JetBrains Mono";
-    src: url("../src/fonts/jetbrains-mono-400-latin.woff2") format("woff2");
+    src: url("../src/fonts/jetbrains-mono-latin.woff2") format("woff2");
     font-weight: 400; font-display: block;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -34,18 +34,18 @@
     font-size: 17px; letter-spacing: 0.22em; text-transform: uppercase;
     color: #8a877f;
   }
-  h1 { font-size: 92px; line-height: 1.02; letter-spacing: -0.025em; }
+  h1 { font-size: 92px; line-height: 1.02; letter-spacing: -0.025em; margin-top: 12px; }
   .role { font-size: 40px; line-height: 1.25; color: #e7e4dd; margin-top: 18px; }
   .role em { font-style: normal; color: #8a877f; }
   .rule { height: 1px; background: #2a2b2e; margin: 34px 0 30px; }
-  .stats { display: flex; gap: 58px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
   .stat .n {
     font-family: "JetBrains Mono", ui-monospace, monospace;
     font-size: 40px; color: #e7e4dd; font-variant-numeric: tabular-nums;
   }
   .stat .l {
     font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 15px; letter-spacing: 0.08em; color: #8a877f; margin-top: 8px;
+    font-size: 17px; line-height: 1.45; color: #a5a299; margin-top: 8px;
   }
   .foot {
     display: flex; justify-content: space-between; align-items: baseline;
@@ -59,23 +59,22 @@
   <div class="frame"></div>
 
   <div>
-    <div class="eyebrow">Data &amp; AI systems</div>
+    <div class="eyebrow">Data science and analytics</div>
     <h1>Milan Shaji</h1>
-    <div class="role">Live ML and AI systems that <em>verify their own numbers.</em></div>
+    <div class="role">I build data and AI systems, test whether they work, <em>and publish the answer either way.</em></div>
   </div>
 
   <div>
     <div class="rule"></div>
     <div class="stats">
-      <div class="stat"><div class="n">71%</div><div class="l">SPIKE-DAY RECALL</div></div>
-      <div class="stat"><div class="n">30/30</div><div class="l">LLM EVALS GREEN</div></div>
-      <div class="stat"><div class="n">531/531</div><div class="l">PINCHES CAUGHT</div></div>
-      <div class="stat"><div class="n">1,550</div><div class="l">STOCKS SCANNED / 60s</div></div>
+      <div class="stat"><div class="n">55 / 695</div><div class="l">serious crashes in 2024 were in 0.35% of the city</div></div>
+      <div class="stat"><div class="n">159</div><div class="l">daily energy-market briefs, every cited figure re-checked</div></div>
+      <div class="stat"><div class="n">40 / 200</div><div class="l">groups of stocks where my screener beat the index</div></div>
     </div>
     <div class="rule"></div>
     <div class="foot">
       <span class="site">milanshaji.com</span>
-      <span>QUT Data Science + Business &middot; available Feb 2027</span>
+      <span>Python, SQL, Power BI &middot; available February 2027</span>
     </div>
   </div>
 </body>
