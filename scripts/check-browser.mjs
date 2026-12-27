@@ -75,10 +75,10 @@ describe("the built site", { concurrency: 5, timeout: 180_000 }, () => {
   };
 
   for (const [device, size] of [["laptop", LAPTOP], ["phone", PHONE]]) {
-    test(`a ${device} shows the role wanted, the location and the main links without scrolling`, () =>
+    test(`a ${device} shows both degrees, the start date, the location and the main links without scrolling`, () =>
       visit({ size }, async (page) => {
         const { text, links } = await page.evaluate(firstScreen);
-        for (const phrase of [/data analyst/i, /february 2027/i, /gold coast/i, /relocat/i, /australian citizen/i]) {
+        for (const phrase of [/data science and business graduate/i, /february 2027/i, /gold coast/i, /relocat/i, /australian\scitizen/i]) {
           assert.match(text, phrase);
         }
         for (const link of [/Milan-Shaji-Resume\.pdf$/, /linkedin\.com\/in\//, /github\.com\/milanshaji1$/]) {

@@ -6,10 +6,13 @@ const GITHUB = "https://github.com/milanshaji1";
 
 export const person = {
   name: "Milan Shaji",
-  role: "data science and analytics",
+  role: "data, ai and business",
   intro:
-    "I'm finishing Data Science and Business at QUT, and looking for a graduate or junior data analyst or data scientist role from February 2027.",
-  facts: "Gold Coast, open to relocating · Australian citizen",
+    "I'm a Data Science and Business graduate from QUT. I use data and AI to help organisations make better decisions.",
+  facts: [
+    "Open to roles in data, AI and business from February 2027",
+    "Gold Coast, happy to relocate · Australian\u00a0citizen", /* the two words stay together on a phone */
+  ],
   email: "milan.s.shaji@gmail.com",
   github: GITHUB,
   linkedin: "https://linkedin.com/in/milan-shaji",
@@ -215,9 +218,9 @@ export const numbers = [
 
 export const info = {
   about: [
-    "I'm finishing a dual degree at QUT (Bachelor of Data Science alongside a Bachelor of Business in Entrepreneurship & Innovation) because a technically perfect answer to the wrong question is still wrong.",
+    "I chose a dual degree at QUT (Bachelor of Data Science alongside a Bachelor of Business in Entrepreneurship & Innovation) because a technically perfect answer to the wrong question is still wrong.",
     "Outside the degree: three years on a high-volume retail floor (15–20% over target, trained six people, keyholder within the year), committee at the QUT Data Science Club, volunteer tutor for first-year statistics and programming.",
-    "I can start full-time from February 2027, and I'm open to relocating.",
+    "I'm open to roles in data, AI and business, full-time from February 2027, and I'm happy to relocate.",
   ],
   habits: [
     "01. live beats finished: a system proves itself by running unattended.",
