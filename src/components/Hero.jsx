@@ -62,7 +62,11 @@ export default function Hero({ opening }) {
 
         <div className="hero-intro">
           <p style={intro}>{person.intro}</p>
-          <p className="mono" style={facts}>{person.facts}</p>
+          <p className="mono" style={facts}>
+            {person.facts.map((line) => (
+              <span key={line} style={{ display: "block" }}>{line}</span>
+            ))}
+          </p>
           <div style={links}>
             <ResumeLink className="pill small blue">Resume</ResumeLink>
             <a className="pill small" href={person.linkedin} rel="noopener">LinkedIn</a>

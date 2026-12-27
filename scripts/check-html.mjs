@@ -29,15 +29,24 @@ test("every project links to its code, and every headline result to its source",
   }
 });
 
-test("search results and shared links describe a student looking for a data role", () => {
+test("search results and shared links give both degrees and the start date", () => {
   for (const text of [meta("description"), meta("og:description")]) {
+    assert.match(text, /Data Science and Business graduate/);
     assert.match(text, /February 2027/);
     assert.ok(text.length <= 160, `${text.length} characters is cut short in search results`);
   }
-  assert.match(html, /<title>Milan Shaji[^<]*Data Science/);
+  assert.match(html, /<title>Milan Shaji[^<]*Data Science and Business/);
   const person = JSON.parse(/<script type="application\/ld\+json">([^]*?)<\/script>/.exec(html)[1]);
   assert.equal(person.name, "Milan Shaji");
-  assert.equal(person.affiliation.name, "Queensland University of Technology");
+  assert.equal(person.alumniOf.name, "Queensland University of Technology");
+});
+
+test("the page and the resume agree that both degrees are finished", () => {
+  const resume = readFileSync(new URL("../resume/resume.html", import.meta.url), "utf8");
+  for (const text of [html, resume]) {
+    assert.match(text, /Data Science and Business graduate/);
+    assert.doesNotMatch(text, /finishing|final-year|expected graduation|\(in progress\)/i);
+  }
 });
 
 test("every picture, icon and page the site points to was built", () => {
