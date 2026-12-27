@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { works } from "../content.js";
-import { figure } from "./format.js";
 import Shots from "./Shots.jsx";
 
 /* An address such as milanshaji.com/#dispatch opens that project. */
@@ -37,7 +36,7 @@ export default function Work() {
                 <h3 style={{ minWidth: 0 }}>
                   <span className="work-title" style={rowTitle}>{w.title}</span>
                   <span className="mono" style={rowCaption}>{w.caption}</span>
-                  <span className="mono" style={rowResult}>{w.hoverline}</span>
+                  <span className="mono" style={rowResult}>{w.result}</span>
                 </h3>
                 <span className="work-plus" style={rowPlus} aria-hidden="true" />
               </summary>
@@ -47,18 +46,22 @@ export default function Work() {
                     <p key={p} style={para}>{p}</p>
                   ))}
                   <p className="mono" style={{ marginTop: 14 }}>{w.stack}</p>
-                  <a href={w.link} rel="noopener" style={ghLink}>
-                    {w.linkLabel} →
-                  </a>
+                  <p style={linkRow}>
+                    {w.links.map(([label, href]) => (
+                      <a key={href} href={href} rel="noopener" style={link}>{label} →</a>
+                    ))}
+                  </p>
                 </div>
-                <ul style={metricList}>
-                  {w.metrics.map((m) => (
-                    <li key={m.label} style={metricItem}>
-                      <span style={metricValue}>{figure(m)}</span>
-                      <span className="mono" style={{ letterSpacing: "0.04em" }}>{m.label}</span>
-                    </li>
-                  ))}
-                </ul>
+                {w.metrics.length > 0 && (
+                  <ul style={metricList}>
+                    {w.metrics.map(({ value, label }) => (
+                      <li key={label} style={metricItem}>
+                        <span style={metricValue}>{value}</span>
+                        <span className="mono" style={{ letterSpacing: "0.04em" }}>{label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
               <Shots shots={w.shots} />
             </details>
@@ -83,9 +86,8 @@ const rowResult = { display: "block", marginTop: 4, color: "var(--fg)" };
 const rowPlus = { fontWeight: 300, fontSize: "1.6rem", color: "var(--dim)" };
 const detailCopy = { maxWidth: "62ch" };
 const para = { color: "var(--dim)", fontSize: "0.96rem", marginBottom: 12 };
-const ghLink = {
-  display: "inline-block",
-  marginTop: 16,
+const linkRow = { display: "flex", flexWrap: "wrap", gap: "12px 28px", marginTop: 16 };
+const link = {
   fontSize: "0.9rem",
   borderBottom: "1px solid var(--dim)",
   paddingBottom: 2,

@@ -125,12 +125,12 @@ describe("the built site", { concurrency: 5 }, () => {
       }));
   }
 
-  test("each project shows its key figure before it is opened", () =>
+  test("each project shows its result before it is opened", () =>
     visit({ size: PHONE }, async (page) => {
       const headings = await page.evaluate(() =>
         [...document.querySelectorAll("#work summary")].map((row) => row.innerText)
       );
-      works.forEach((work, i) => assert.ok(headings[i].includes(work.hoverline), work.title));
+      works.forEach((work, i) => assert.ok(headings[i].includes(work.result), work.title));
     }));
 
   test("printing keeps every project description", () =>
@@ -262,6 +262,20 @@ describe("the built site", { concurrency: 5 }, () => {
         assert.ok(crop < 0.02, `${src} is cropped by ${Math.round(crop * 100)}%`);
         assert.ok(width >= 700, `${src} is only ${Math.round(width)} px wide`);
       }
+    }));
+
+  test("a video loads only when someone plays it", () =>
+    visit({}, async (page) => {
+      const clip = await page.evaluate(async () => {
+        const video = document.querySelector("#work video");
+        video.closest("details").open = true;
+        video.scrollIntoView();
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        const before = { loaded: video.readyState > 0, still: Boolean(video.poster), controls: video.controls };
+        await video.play();
+        return { ...before, plays: !video.paused, silent: !video.webkitAudioDecodedByteCount };
+      });
+      assert.deepEqual(clip, { loaded: false, still: true, controls: true, plays: true, silent: true });
     }));
 
   for (const width of [1440, 1024, 768, 390]) {

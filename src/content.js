@@ -1,5 +1,8 @@
 /* Everything the site says, in one place.
-   Every figure is a measured result: backtest, eval run, CI, or grade. */
+   `npm run check:figures` compares the project figures with the results files
+   in each repo, so a figure that changes there has to change here too. */
+
+const GITHUB = "https://github.com/milanshaji1";
 
 export const person = {
   name: "Milan Shaji",
@@ -8,7 +11,7 @@ export const person = {
     "I'm finishing Data Science and Business at QUT, and looking for a graduate or junior data analyst or data scientist role from February 2027.",
   facts: "Gold Coast, open to relocating · Australian citizen",
   email: "milan.s.shaji@gmail.com",
-  github: "https://github.com/milanshaji1",
+  github: GITHUB,
   linkedin: "https://linkedin.com/in/milan-shaji",
   badgeText: "Explore my work",
   available: "available february 2027",
@@ -16,14 +19,14 @@ export const person = {
 
 /* The opening counts these in, one after another. */
 export const claims = [
-  { n: "71%", label: "spike-day recall", src: "6-mo backtest" },
-  { n: "531/531", label: "pinches caught", src: "1,847 frames" },
+  { n: "69%", label: "spike-day recall", src: "5-mo backtest" },
+  { n: "55/695", label: "serious crashes caught", src: "20 squares" },
   { n: "30/30", label: "llm evals green", src: "live run" },
-  { n: "44", label: "tests gating the pipeline", src: "ci" },
+  { n: "146", label: "tests on every push", src: "ci" },
 ];
 
 export const statement = {
-  main: "I build data & AI systems that verify their own numbers, on live pipelines and honest baselines.",
+  main: "I build data and AI systems, test whether they work, and publish the answer either way.",
   aside:
     "Half data science, half business: the model matters because of the decision it improves.",
 };
@@ -32,182 +35,205 @@ export const works = [
   {
     id: "gold-coast-transport",
     title: "Gold Coast Crash Hotspots",
-    caption: "2026 / independent study / public crash data",
-    hoverline: "8,142 crashes · 500 m grid · held-out 2024 check",
-    link: "https://milanshaji.com/gold-coast-transport-evidence/",
-    linkLabel: "Open the transport dashboard",
+    caption: "2026 / road-safety study / python, sql, power bi",
+    result: "20 squares, 0.35% of the city, held 55 of its 695 serious crashes in 2024",
+    links: [
+      ["Open the dashboard", "https://milanshaji.com/gold-coast-transport-evidence/"],
+      ["Code and method", `${GITHUB}/gold-coast-transport-evidence`],
+    ],
     body: [
-      "I wanted to use data to improve services where I live, so I asked where the Gold Coast should start investigating road safety. I built a reproducible study of 8,142 casualty crashes from 2020–2024: Python and SQL, a 500 m spatial grid, a BigQuery spatial check, a Power BI report on a star schema with DAX measures, and a public map dashboard.",
-      "The top 20 squares cover 0.35% of the city but held 55 of the 695 serious crashes in held-out 2024, about 23 times their share by area. DBSCAN clustering caught 54, so the simpler count method stays. Fourteen of those 20 squares are mostly on state-controlled roads, mainly the Pacific Motorway, which TMR manages rather than the City. Ranking council roads separately gives the City its own list: it caught 40 of 384 serious crashes on council roads in 2024, against 24 for the combined list. Without traffic volumes, the counts can't measure risk per trip. The dashboard links to the methods, source code and reproducible data release.",
+      "I wanted to use data to improve services where I live, so I asked where the Gold Coast should start investigating road safety. I took every crash from 2020 to 2024 that police recorded as hurting or killing someone (8,142 of them) and split the city into 500 m squares. I ranked the squares by serious crashes, where someone died or went to hospital, in 2021–2023. Then I checked the ranking against 2024.",
+      "The top 20 squares cover 0.35% of the city and held 55 of that year's 695 serious crashes, about 23 times their share by area. In 2025 the same squares held 40 of 661. DBSCAN clustering did no better, with 54 in 2024, so I kept the simple count.",
+      "Fourteen of those squares are mostly on state-controlled roads, mainly the Pacific Motorway, which the City doesn't manage. So I added a list for council roads alone. 2025 was its first test on new data, and it caught 38 of 365 serious crashes on council roads, twice as many as the combined list. The data has no traffic volumes, so it can't say which road is riskiest per trip.",
     ],
     metrics: [
-      { value: 8142, suffix: "", label: "casualty crashes, 2020–2024" },
-      { raw: "55 / 695", label: "2024 serious crashes in the top 20 squares, ranked on 2021–2023" },
-      { raw: "23×", label: "the top 20 squares' share of serious crashes versus their share of the city's area" },
+      { value: "55 / 695", label: "serious crashes in 2024 were in the top 20 squares, ranked on 2021–2023" },
+      { value: "40 / 661", label: "in 2025, in the same squares" },
+      { value: "38 v 19", label: "serious crashes on council roads in 2025: the council list against the combined list" },
     ],
     stack: "python · sql · geopandas · dbscan · duckdb · bigquery · power bi · dax · leaflet · mcp",
-    shots: [{
-      name: "transport-evidence",
-      width: 1470,
-      height: 747,
-      alt: "Gold Coast crash dashboard: the top 20 squares on a street map, coloured by who manages the road, with the selected square's crash counts",
-      caption: "the public dashboard: crash hotspots on a street map, split by who manages the road",
-    }],
-  },
-  {
-    id: "paper-trail",
-    title: "PaperTrail",
-    caption: "2026 / stock screener + backtesting / validates its own signals",
-    hoverline: "1,550 scanned · 60 tests · honest baseline",
-    link: "https://github.com/milanshaji1/paper-trail",
-    linkLabel: "github.com/milanshaji1/paper-trail",
-    body: [
-      "A self-hosted market terminal that screens roughly 1,550 US stocks and the top 50 crypto every 60 seconds, aggregating six free no-key data sources into a transparent 1–5 rating and concrete entry-timing engine. Every score decomposes into the trend, momentum, quality, valuation and risk inputs that produced it. Node.js and vanilla JavaScript, one runtime dependency, no build step, installable to a phone home screen.",
-      "What matters is whether the score survives contact with reality. Backtesting and forward paper-trading engines (60 automated tests, test-driven, with look-ahead-bias guards) replay the signals against ten years of history and a live S&P 500 benchmark. Building that harness surfaced three separate bugs that had inflated returns by thirty-plus points: survivorship bias, a hindsight-selected universe, and stale entry pricing. The corrected result is reported in the app itself, on screen rather than buried: the signal set underperformed simply buying and holding the index.",
-    ],
-    metrics: [
-      { value: 1550, suffix: "", label: "US stocks + 50 crypto, re-scanned every 60 seconds" },
-      { value: 60, suffix: "", label: "automated tests, test-first, with look-ahead-bias guards" },
-      { value: 3, suffix: "", label: "backtest-inflating bugs found and fixed: survivorship, hindsight, stale pricing" },
-      { raw: "underperformed", label: "the honest result: signals lost to SPY buy-and-hold, reported in-app" },
-    ],
-    stack: "node.js · vanilla js · express · finnhub · fred · tradingview · github",
     shots: [
       {
-        name: "paper-trail-dashboard",
-        width: 1760,
-        height: 1251,
-        alt: "PaperTrail dashboard: an amber oscilloscope of the live S&P 500, a macro index strip, and the Opportunity Radar ranking stocks 1–5 by momentum score across ~1,550 scanned names",
-        caption: "the live terminal: S&P oscilloscope, macro strip, and the Opportunity Radar over ~1,550 scanned names",
+        name: "gold-coast-dashboard",
+        width: 1440,
+        height: 1350,
+        alt: "The public dashboard: the question, the main result, a street map with the top 20 squares coloured by who manages the road, and the crash counts for the square selected",
+        caption: "the public dashboard: 20 squares on a street map, coloured by who manages the road",
+      },
+      {
+        name: "gold-coast-power-bi",
+        width: 1456,
+        height: 819,
+        alt: "The Power BI report with 2024 selected: five headline figures, year and severity filters, serious crashes by month, and the 20 squares in a table",
+        caption: "the power bi report, on a star schema with dax measures",
       },
     ],
   },
   {
     id: "dispatch",
     title: "Dispatch",
-    caption: "2026 / energy-market ML + LLM / publishes daily, unattended",
-    hoverline: "71% recall · 30/30 evals · ~$0.11/brief",
-    link: "https://github.com/milanshaji1/dispatch",
-    linkLabel: "github.com/milanshaji1/dispatch",
+    caption: "2026 / energy-market forecasting + llm analyst / runs daily",
+    result: "159 briefs published, every cited figure re-checked first",
+    links: [
+      ["Read the latest brief", `${GITHUB}/dispatch/blob/HEAD/reports/briefs/latest.md`],
+      ["Code and results", `${GITHUB}/dispatch`],
+    ],
     body: [
-      "An AI market analyst for Australia's electricity grid. Spot prices idle for days, then blow past $300/MWh with little warning. Dispatch ingests over a million rows of 5-minute AEMO price and demand data into a DuckDB pipeline gated by 44 automated tests, refreshed daily.",
-      "A gradient-boosted early-warning model flags likely spike days, benchmarked with rolling-origin backtests. An LLM analyst writes the daily briefing: 21–25 cited figures, each re-verified against source data before the brief may publish. Runs unattended every morning on GitHub Actions behind a public Streamlit dashboard.",
+      "An AI market analyst for Australia's electricity grid. Spot prices idle for days, then blow past $300/MWh with little warning. Once a day, Dispatch downloads 5-minute prices and demand from AEMO, the market operator, forecasts each region's chance of a spike, and has Claude write a short market brief. GitHub Actions runs it unattended.",
+      "Claude has to write each figure together with the SQL query it came from. The code runs every query again, and the brief isn't published until they all match.",
+      "The forecast is a LightGBM model, and I test it against two simple rules: how often each region has spiked in the past, and how often in the last seven days. Each may flag one region-day in five. The model caught 69% of spike days in a five-month backtest, where the better rule caught 58%. In the six months after that it caught 49% against 46%, as the spikes moved from South Australia to Tasmania and Victoria. A gap that small could be luck, though the model still ranks risky days better than both rules in both periods.",
     ],
     metrics: [
-      { value: 71, suffix: "%", label: "spike-day recall @ 20% alert budget (baselines reached 58%)" },
-      { value: 30, suffix: "/30", label: "golden-question evals, live run" },
-      { value: 44, suffix: "", label: "tests gating every ingest: data quality, leakage, verification" },
-      { raw: "$0.11", label: "median cost per verified brief, across 121 published briefs" },
+      { value: "159", label: "briefs published, 3 July to 24 December 2026" },
+      { value: "69%", label: "of price-spike days caught in the backtest (better simple rule: 58%)" },
+      { value: "49%", label: "in the six months after that (better simple rule: 46%)" },
+      { value: "30 / 30", label: "test questions answered correctly in one run, July 2026" },
     ],
-    stack: "python · duckdb · gradient boosting · claude api · github actions · streamlit",
+    stack: "python · sql · duckdb · lightgbm · claude api · github actions · streamlit",
     shots: [
       {
         name: "dispatch-dashboard",
         width: 1600,
-        height: 1200,
-        alt: "Dispatch dashboard showing tomorrow's spike risk per NEM region and 60 days of daily average spot prices",
-        caption: "the live dashboard: spike risk per region, 60 days of real AEMO prices",
+        height: 1520,
+        alt: "The Dispatch dashboard for 27 December 2026: each region's chance of a price spike, from 0% in New South Wales to 30% in South Australia, above charts of the average and highest price each day for 60 days",
+        caption: "the dashboard: each region's chance of a spike that day, and 60 days of prices",
       },
       {
         name: "dispatch-brief",
         width: 1600,
-        height: 1314,
-        alt: "A published Dispatch daily brief; cited figures are highlighted where they were re-verified against the database",
-        caption: "a published brief: every highlighted figure re-checked against the database first",
+        height: 1540,
+        alt: "The Dispatch brief for 1 August 2026, with sections on yesterday's prices, notable events, today's spike outlook and the bottom line",
+        caption: "a published brief: all 27 figures were re-checked against the database before it went out",
       },
+    ],
+  },
+  {
+    id: "paper-trail",
+    title: "PaperTrail",
+    caption: "2026 / stock screener + backtesting",
+    result: "tested on 200 random groups of stocks: the best risk setting beat the S&P 500 in 40",
+    links: [["Code and results", `${GITHUB}/paper-trail`]],
+    body: [
+      "A stock screener that runs on my own computer. It scans about 1,550 US stocks every minute and 50 cryptocurrencies every 90 seconds, rates each from 1 to 5, and shows the trend, momentum, quality, valuation and risk behind the rating. It's written in Node.js and plain JavaScript, with Express as the only dependency and no build step.",
+      "Then I tested its advice. I dealt 1,486 stocks at random into 200 groups and replayed the app's trading rules on each group over 14 months. The best of three risk settings beat an S&P 500 fund in 40 of the 200. Its middle group lost 0.8% while the fund gained 11.1%.",
+      "My earlier backtests had looked better than that. I found three sources of bias: stale prices, stocks picked with hindsight from the day's leaders, and lists that leave out the companies that failed. The first two are fixed. The third isn't, so these results are still a little kind. Hindsight can be most of a result: a momentum rule that made 39.6% a year fell to 15.1% once it could only buy a stock from the day it joined the index (S&P 500 fund: 11.0%).",
+    ],
+    metrics: [
+      { value: "40 / 200", label: "random groups of stocks where the best setting beat the S&P 500" },
+      { value: "39.6% → 15.1%", label: "a year for the momentum rule, before and after I took the hindsight out" },
+    ],
+    stack: "node.js · javascript · express · github actions",
+    shots: [
       {
-        name: "dispatch-evals",
-        width: 1493,
-        height: 1600,
-        alt: "Golden-set evaluation table showing truth versus model answer with all rows correct, and backtest results JSON",
-        caption: "the eval run and backtest output the headline numbers come from",
+        name: "paper-trail-dashboard",
+        width: 1760,
+        height: 1654,
+        alt: "The PaperTrail dashboard: the S&P 500 at the top, a strip of indexes and commodities, and twelve stocks with a score, a rating and a price to wait for",
+        caption: "the screener: the twelve highest scores that day, each with a price to wait for",
       },
     ],
   },
   {
     id: "gesture-canvas",
     title: "Gesture Canvas",
-    caption: "2026 / computer vision, real-time / 50 tests green in ci",
-    hoverline: "531/531 pinches · 0 false positives · 50 tests",
-    link: "https://github.com/milanshaji1/gesture-canvas",
-    linkLabel: "github.com/milanshaji1/gesture-canvas",
+    caption: "2026 / computer vision + llm / real time",
+    result: "typed phrases change the scene only if they pass a strict check",
+    links: [["Code and build guide", `${GITHUB}/gesture-canvas`]],
     body: [
-      "Hand-tracked generative visuals in TouchDesigner, directed in plain English. MediaPipe webcam tracking drives visuals composited over the live camera feed: a shape rides the thumb–index pinch point, scales with hand aperture, and hides the moment tracking drops. The node network is generated from reproducible Python rather than wired by hand.",
-      "A language layer directs the scene, but nothing a model says touches the render unchecked: every Claude response passes a strict JSON parameter contract, schema-validated field by field and rejected on any violation. That's Dispatch's verification discipline, applied to a system with no database to check against.",
+      "A particle scene in TouchDesigner that follows your hand through a webcam. Sparks track the point between thumb and fingertip, and a fist, an open palm or a peace sign changes the mode.",
+      "You can also type what you want. Claude turns “make it blue and slow” into settings, and they have to pass a schema check, field by field, before anything on screen changes. If they fail, Claude gets one more try. After that, nothing happens. It's the idea behind Dispatch's check, for a system with no database to compare with.",
     ],
-    metrics: [
-      { value: 531, suffix: "/531", label: "true pinches caught, calibrated on 1,847 recorded frames" },
-      { value: 0, suffix: "", label: "false positives across 5,400+ frames" },
-      { value: 50, suffix: "", label: "automated tests in CI" },
-    ],
+    metrics: [],
     stack: "python · touchdesigner · mediapipe · claude api · pytest",
     shots: [
       {
-        name: "gesture-canvas-concept",
-        width: 1600,
-        height: 1200,
-        alt: "Concept illustration of MediaPipe hand landmarks with a particle burst at the pinch point",
-        caption: "concept illustration, not a screenshot: the live system needs a webcam",
+        name: "gesture-canvas",
+        video: true,
+        width: 1280,
+        height: 720,
+        alt: "A simulated hand drags a trail of sparks across a dark picture. They thicken and turn gold after the phrase “burst mode with golden yellow sparks”, then blue after “make it blue and slow”",
+        caption: "rendered in touchdesigner with a simulated hand and replies written by hand, so there is no webcam or model behind this clip",
       },
     ],
   },
   {
     id: "handtracked-vfx",
     title: "Handtracked VFX",
-    caption: "2026 / real-time video effect / live capture",
-    hoverline: "3/3 regions gated · 23 filters evaluated",
-    link: "https://github.com/milanshaji1/handtracked-vfx",
-    linkLabel: "github.com/milanshaji1/handtracked-vfx",
+    caption: "2026 / real-time video effect",
+    result: "three live filters, stretched between the fingertips of two hands",
+    links: [["Project and download", `${GITHUB}/handtracked-vfx`]],
     body: [
-      "A real-time hand-tracked video effect, built after a filter trend went around social media. Three corner-pinned quads (one per finger-pair across both hands) mask a live-filtered copy of the camera feed, so moving your hands reshapes where each effect appears.",
-      "Two failure modes drove the build. Effects that displace pixels can leak outside their intended shape, so each copy is filtered before masking rather than after. And losing tracking mid-effect can corrupt the whole render, so every region is gated to disappear cleanly when a hand leaves the frame.",
+      "Hold both hands up to a webcam and three windows stretch between matching fingers, each with its own filter. I built it in TouchDesigner after a filter trend went around social media.",
+      "Two failure modes drove the build. A filter that moves pixels spills out of its window if the window is cut first, so each filter runs on the whole picture and the shape is cut out afterwards. And losing a hand would leave a stray shape on screen, so every window switches off unless both hands are tracked.",
     ],
-    metrics: [
-      { value: 3, suffix: "/3", label: "regions verified to hide cleanly on hand dropout" },
-      { value: 23, suffix: "", label: "built-in filters rendered against live video before choosing" },
-    ],
+    metrics: [],
     stack: "touchdesigner · mediapipe · real-time compositing",
     shots: [
       {
         name: "handtracked-vfx",
         width: 1600,
         height: 900,
-        alt: "Live capture: three hand-framed regions, each showing a different filter applied to the camera feed",
-        caption: "live capture: three regions, each a different filter, framed by finger-pairs",
+        alt: "Live capture: three slanted windows between the fingers of two hands, each showing a different filter on the camera picture",
+        caption: "live capture: three windows, each with a different filter",
       },
     ],
   },
 ];
 
 export const numbers = [
-  { value: 71, suffix: "%", label: "spike-day recall, 6-mo backtest" },
-  { value: 531, suffix: "/531", label: "pinches caught" },
-  { value: 30, suffix: "/30", label: "llm evals green" },
-  { value: 94, suffix: "%", label: "cnn test accuracy" },
-  { value: 60, suffix: "", label: "tests, PaperTrail" },
-  { prefix: "top ", value: 7, suffix: "%", label: "kaggle, ~3,500 entrants" },
+  {
+    value: "55 / 695",
+    label: "of the Gold Coast's serious crashes in 2024 were in the 20 squares I'd ranked highest",
+    source: `${GITHUB}/gold-coast-transport-evidence/blob/HEAD/evidence/results.json`,
+  },
+  {
+    value: "69%",
+    label: "of price-spike days caught in Dispatch's backtest. The better simple rule caught 58%",
+    source: `${GITHUB}/dispatch/blob/HEAD/reports/backtest_results.json`,
+  },
+  {
+    value: "49%",
+    label: "in the six months after that. The better simple rule caught 46%",
+    source: `${GITHUB}/dispatch/blob/HEAD/reports/forward_test.json`,
+  },
+  {
+    value: "159",
+    label: "market briefs published by Dispatch, from 3 July to 24 December 2026",
+    source: `${GITHUB}/dispatch/tree/HEAD/reports/briefs`,
+  },
+  {
+    value: "30 / 30",
+    label: "test questions answered correctly by Dispatch's analyst in one run, July 2026",
+    source: `${GITHUB}/dispatch/blob/HEAD/evals/results.json`,
+  },
+  {
+    value: "40 / 200",
+    label: "random groups of stocks where PaperTrail's best setting beat the S&P 500",
+    source: `${GITHUB}/paper-trail/blob/HEAD/docs/results/breakout.json`,
+  },
 ];
 
 export const info = {
   about: [
     "I'm finishing a dual degree at QUT (Bachelor of Data Science alongside a Bachelor of Business in Entrepreneurship & Innovation) because a technically perfect answer to the wrong question is still wrong.",
     "Outside the degree: three years on a high-volume retail floor (15–20% over target, trained six people, keyholder within the year), committee at the QUT Data Science Club, volunteer tutor for first-year statistics and programming.",
-    "Graduating late 2026. Looking for a 2027 graduate seat in data, analytics and AI.",
+    "I can start full-time from February 2027, and I'm open to relocating.",
   ],
   habits: [
     "01. live beats finished: a system proves itself by running unattended.",
-    "02. verification is code: no number ships unchecked.",
+    "02. test it against something simple, and publish the result either way.",
     "03. start from the decision: the business half of the degree isn't decoration.",
   ],
   toolkit: [
-    ["modelling & ml", "Python (pandas, NumPy, scikit-learn, PyTorch) · SQL · R · MediaPipe · statistical modelling · time-series & backtesting"],
-    ["ai engineering", "Claude API · LLM evaluation · golden-question sets · schema-validated outputs · citation verification"],
-    ["bi & storytelling", "Power BI · Tableau · Teradata · Streamlit · TouchDesigner · dashboard design"],
+    ["analysis & bi", "SQL · Power BI (DAX) · Tableau · Teradata · BigQuery · GIS (GeoPandas) · Streamlit · dashboard design"],
+    ["modelling & ml", "Python (pandas, NumPy, scikit-learn, LightGBM, PyTorch) · R · statistical modelling · time series & backtesting"],
+    ["ai engineering", "Claude API · LLM evaluation · schema-checked outputs · citation checking"],
     ["pipelines & platform", "ETL design · DuckDB · data-quality testing · AWS (S3, EC2) · Git · GitHub Actions · Linux"],
+    ["real-time graphics", "TouchDesigner · MediaPipe"],
     ["delivery", "requirements analysis · data validation · documentation · business cases · stakeholder communication"],
   ],
   log: [
-    ["2026", "PaperTrail, Dispatch, Gesture Canvas & Handtracked VFX shipped · Forage simulations (Quantium, CommBank, ANZ)"],
+    ["2026", "Gold Coast crash study, Dispatch, PaperTrail, Gesture Canvas, Handtracked VFX · Forage simulations (Quantium, CommBank, ANZ)"],
     ["2023–2026", "QUT dual degree: Data Science | Business (Ent. & Innovation)"],
     ["2024–now", "QUT Data Science Club committee · volunteer tutor · Kaggle (best: top 7% of ~3,500)"],
     ["2023–now", "Universal Store, sales associate"],

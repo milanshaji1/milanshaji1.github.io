@@ -27,6 +27,7 @@ const main = {
   lineHeight: 1.25,
   letterSpacing: "-0.01em",
   maxWidth: "22ch",
+  textWrap: "balance",
 };
 const aside = {
   fontSize: "0.9rem",

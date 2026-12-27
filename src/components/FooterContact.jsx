@@ -4,6 +4,8 @@ import { Magnetic, RollingLink } from "./bits.jsx";
 import { ResumeLink } from "./ResumeViewer.jsx";
 import Toggles from "./Toggles.jsx";
 
+const figuresCheck = `${person.github}/milanshaji1.github.io/blob/HEAD/scripts/check-figures.mjs`;
+
 /* Snellenberg's footer, faithfully: huge invitation, magnetic blue
    pill + email pill on a hairline, then VERSION / LOCAL TIME / SOCIALS. */
 function Clock() {
@@ -95,7 +97,8 @@ export default function FooterContact({ preferences }) {
         </div>
         <Toggles preferences={preferences} className="toggles-footer" />
         <p className="mono" style={{ marginTop: 40 }}>
-          every number on this site is a measured result: backtest, eval run, ci, or grade.
+          <a href={figuresCheck} rel="noopener" style={{ textDecoration: "underline" }}>a script</a> compares
+          the project figures on this page with the results in each repo.
         </p>
       </div>
     </footer>

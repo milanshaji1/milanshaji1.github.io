@@ -1,16 +1,18 @@
 import { numbers } from "../content.js";
-import { figure } from "./format.js";
 
 export default function Numbers() {
   return (
     <section id="numbers" className="invert" style={wrap}>
       <div className="shell">
-        <h2 className="mono section-label">the numbers</h2>
+        <h2 className="mono section-label">results, with sources</h2>
         <div className="numbers-grid">
-          {numbers.map((n) => (
-            <div key={n.label} style={cell}>
-              <span style={value}>{figure(n)}</span>
-              <span className="mono">{n.label}</span>
+          {numbers.map(({ value, label, source }) => (
+            <div key={label} style={cell}>
+              <span style={figure}>{value}</span>
+              <span className="mono">{label}</span>
+              <a className="mono" href={source} rel="noopener" style={link} aria-label={`Source for ${value}`}>
+                source →
+              </a>
             </div>
           ))}
         </div>
@@ -25,9 +27,10 @@ const cell = {
   padding: "26px 22px 22px",
   display: "grid",
   gap: 6,
-  alignContent: "start",
+  gridTemplateRows: "auto 1fr auto",
 };
-const value = {
+const link = { justifySelf: "start", padding: "6px 0", color: "var(--fg)" };
+const figure = {
   fontWeight: 300,
   fontSize: "clamp(2rem, 4vw, 2.9rem)",
   lineHeight: 1.05,
