@@ -143,6 +143,27 @@ describe("the built site", { concurrency: 5 }, () => {
       assert.deepEqual(printed, works.map(() => true));
     }));
 
+  /* The print styles open every project in Chrome. Safari and Firefox need the
+     projects themselves to be open. */
+  test("printing opens every project, then puts them back", () =>
+    visit({}, async (page) => {
+      const open = () => page.evaluate(() => [...document.querySelectorAll("#work details")].map((row) => row.open));
+      const before = await open();
+      await page.evaluate(() => void dispatchEvent(new Event("beforeprint")));
+      assert.ok((await open()).every(Boolean), "every project is open while printing");
+      await page.evaluate(() => void dispatchEvent(new Event("afterprint")));
+      assert.deepEqual(await open(), before);
+    }));
+
+  test("the printed site is eight A4 pages at most, without the clip's empty box", () =>
+    visit({}, async (page) => {
+      const { data } = await page.send("Page.printToPDF", { paperWidth: 8.27, paperHeight: 11.69 });
+      const pages = Buffer.from(data, "base64").toString("latin1").match(/\/Type\s*\/Page[^s]/g).length;
+      assert.ok(pages <= 8, `${pages} pages`);
+      await page.send("Emulation.setEmulatedMedia", { media: "print" });
+      assert.equal(await page.evaluate(() => document.querySelector("video").checkVisibility()), false);
+    }));
+
   test("the opening counts its figures in, lifts, and leaves the first screen in place", () => {
     const record = () => {
       const seen = (window.opening = { counts: [], figures: [] });

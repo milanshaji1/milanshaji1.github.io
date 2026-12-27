@@ -18,12 +18,34 @@ function useProjectAddress() {
   }, []);
 }
 
+/* Chrome prints closed projects with the help of the print styles. Safari and
+   Firefox leave them out, so they are opened for printing and closed again. */
+function useOpenForPrinting() {
+  useEffect(() => {
+    const closed = [];
+    const openAll = () => {
+      closed.push(...document.querySelectorAll("#work details:not([open])"));
+      for (const row of closed) row.open = true;
+    };
+    const putBack = () => {
+      for (const row of closed.splice(0)) row.open = false;
+    };
+    addEventListener("beforeprint", openAll);
+    addEventListener("afterprint", putBack);
+    return () => {
+      removeEventListener("beforeprint", openAll);
+      removeEventListener("afterprint", putBack);
+    };
+  }, []);
+}
+
 /* Yamada's thin-title project list, Snellenberg's row interaction: hover
    indents the title, click expands the row in place. The browser does the
    opening and closing, so it works before the script loads. The first project
    starts open. */
 export default function Work() {
   useProjectAddress();
+  useOpenForPrinting();
 
   return (
     <section id="work" className="invert" style={wrap}>
